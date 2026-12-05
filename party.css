@@ -25,13 +25,11 @@ summary { cursor:pointer; font-weight:650; }
 .album figure { animation:drift 6s ease-in-out infinite alternate; }
 .album .second { animation-delay:-3s; }
 .spark { position:fixed; z-index:8; pointer-events:none; color:#865d53; animation:glint .65s ease-out forwards; }
-.tilt { display:none; }
 @keyframes drift { to{translate:0 -4px;rotate:1.2deg} }
 @keyframes glint { to{translate:0 -12px;scale:.4;opacity:0} }
 @media(max-width:800px){.events{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.hero,.split{grid-template-columns:1fr}.hero{gap:1.4rem}.split{gap:1.5rem}h1{font-size:clamp(3.4rem,13vw,5rem)}nav div{gap:clamp(.55rem,3vw,1rem)}.monogram img{width:2.8rem}.hero .album{width:min(96%,25rem)}}
 @media(max-width:440px){.events{grid-template-columns:1fr;gap:.75rem}.events p{margin:.4rem 0}.events h3{margin:.4rem 0}nav div a{font-size:.94rem}}
-@media(pointer:coarse) and (prefers-reduced-motion:no-preference){.tilt{display:block;margin:.5rem auto 0;background:none;border:1px solid currentColor;color:inherit;border-radius:2em;padding:.6em 1em}}
 @media(prefers-reduced-motion:reduce){.album{transform:none}}
 
 /* A sliding paper flap carries the little heart seal into place. */

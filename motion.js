@@ -30,22 +30,13 @@ hero.addEventListener('pointermove', event => {
   setTimeout(() => spark.remove(), 700);
 });
 hero.addEventListener('pointerleave', () => tilt(0, 0));
-if (window.isSecureContext && window.DeviceOrientationEvent && matchMedia('(pointer: coarse)').matches && !reduced.matches) {
-  const button = document.createElement('button');
-  button.className = 'tilt';
-  button.textContent = 'Tilt the photos';
-  album.after(button);
-  button.addEventListener('click', async () => {
-    try {
-      if (DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission() !== 'granted') return;
-      let center;
-      window.addEventListener('deviceorientation', e => {
-        if (reduced.matches || e.beta == null || e.gamma == null) return;
-        center ??= [e.gamma, e.beta];
-        tilt((e.gamma - center[0]) / 3, (e.beta - center[1]) / 3);
-      });
-      button.remove();
-    } catch { button.textContent = 'Tilt unavailable'; }
+if (window.isSecureContext && window.DeviceOrientationEvent &&
+    !DeviceOrientationEvent.requestPermission && matchMedia('(pointer: coarse)').matches) {
+  let center;
+  window.addEventListener('deviceorientation', event => {
+    if (reduced.matches || event.beta == null || event.gamma == null) return;
+    center ??= [event.gamma, event.beta];
+    tilt((event.gamma - center[0]) / 3, (event.beta - center[1]) / 3);
   });
 }
 
